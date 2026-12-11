@@ -9,24 +9,14 @@
 import './App.css';
 import { WeatherCard } from './components/WeatherCard';
 import { SearchBar } from './components/SearchBar';
+import { RadioGroup } from './components/RadioGroup';
 
 export function App() {
   return (
     <main>
       <h1>Weather Dashboard</h1>
       {/* RadioGroup C | F */}
-      <div className="radio-group">
-        <label>
-          <input type="radio" name="temperature-unit" value="C" defaultChecked />
-          °C
-        </label>
-        <label>
-          <input type="radio" name="temperature-unit" value="F" />
-          °F
-        </label>
-      </div>
-
-      {/* SearchBar */}
+      <RadioGroup />
       <SearchBar />
 
       {/* Error */}
@@ -34,7 +24,6 @@ export function App() {
         City not found.
       </div>
 
-      {/* SearchResults */}
       <div className="search-results">
         <WeatherCard
           city="Warszawa"
@@ -45,7 +34,6 @@ export function App() {
         />
       </div>
 
-      {/* Favorites */}
       <h2>Favorites</h2>
       <div className="favorites">
         <WeatherCard
@@ -57,7 +45,6 @@ export function App() {
         />
       </div>
 
-      {/* ErrorTrigger */}
       <button className="error-trigger" type="button">
         Trigger Error
       </button>
