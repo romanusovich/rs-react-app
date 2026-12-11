@@ -7,8 +7,8 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 import './App.css';
-import { SearchIcon } from './components/Icons';
 import { WeatherCard } from './components/WeatherCard';
+import { SearchBar } from './components/SearchBar';
 
 export function App() {
   return (
@@ -27,13 +27,7 @@ export function App() {
       </div>
 
       {/* SearchBar */}
-      <form className="search-bar">
-        <input type="text" placeholder="Search for a city..." />
-        <button className="search-button" type="submit" aria-label="Search">
-          {/* SearchSvg */}
-          <SearchIcon />
-        </button>
-      </form>
+      <SearchBar />
 
       {/* Error */}
       <div className="error-message" role="alert">
