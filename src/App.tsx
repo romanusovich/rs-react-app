@@ -7,16 +7,20 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 import './App.css';
+import { useState } from 'react';
+import type { TemperatureUnit } from './types/unit';
 import { WeatherCard } from './components/WeatherCard';
 import { SearchBar } from './components/SearchBar';
 import { RadioGroup } from './components/RadioGroup';
 
 export function App() {
+  const [unit, setUnit] = useState<TemperatureUnit>('C');
+
   return (
     <main>
       <h1>Weather Dashboard</h1>
       {/* RadioGroup C | F */}
-      <RadioGroup />
+      <RadioGroup unit={unit} onChange={setUnit} />
       <SearchBar />
 
       {/* Error */}
@@ -28,7 +32,8 @@ export function App() {
         <WeatherCard
           city="Warszawa"
           country="Poland"
-          temperature="+1°C"
+          temperature={1}
+          unit={unit}
           description="Cloudy"
           isFavorite={false}
         />
@@ -39,7 +44,8 @@ export function App() {
         <WeatherCard
           city="Warszawa"
           country="Poland"
-          temperature="+1°C"
+          temperature={1}
+          unit={unit}
           description="Cloudy"
           isFavorite={true}
         />
