@@ -7,7 +7,8 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 import './App.css';
-import { SearchIcon, AddFavoriteIcon, RemoveFavoriteIcon } from './components/Icons';
+import { SearchIcon } from './components/Icons';
+import { WeatherCard } from './components/WeatherCard';
 
 export function App() {
   return (
@@ -41,41 +42,25 @@ export function App() {
 
       {/* SearchResults */}
       <div className="search-results">
-        <div className="search-result-item">
-          <span className="search-result-text">Warszawa, Poland</span>
-          <div className="search-result-weather">
-            <span className="search-result-temp">+1°C</span>
-            <span className="search-result-description">Cloudy</span>
-          </div>
-          <div className="search-result-action">
-            <button
-              className="search-result-add-favorite"
-              type="button"
-              aria-label="Add to favorites"
-            >
-              {/* FavoriteSvg */}
-              <AddFavoriteIcon />
-            </button>
-          </div>
-        </div>
+        <WeatherCard
+          city="Warszawa"
+          country="Poland"
+          temperature="+1°C"
+          description="Cloudy"
+          isFavorite={false}
+        />
       </div>
 
       {/* Favorites */}
       <h2>Favorites</h2>
       <div className="favorites">
-        <div className="favorite-item">
-          <span className="favorite-text">Warszawa, Poland</span>
-          <div className="favorite-weather">
-            <span className="favorite-temp">+1°C</span>
-            <span className="favorite-description">Cloudy</span>
-          </div>
-          <div className="favorite-action">
-            <button className="favorite-remove" type="button" aria-label="Remove from favorites">
-              {/* RemoveSvg */}
-              <RemoveFavoriteIcon />
-            </button>
-          </div>
-        </div>
+        <WeatherCard
+          city="Warszawa"
+          country="Poland"
+          temperature="+1°C"
+          description="Cloudy"
+          isFavorite={true}
+        />
       </div>
 
       {/* ErrorTrigger */}

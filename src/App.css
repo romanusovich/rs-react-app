@@ -116,52 +116,44 @@ h1 {
   color: rgb(0, 0, 0);
 }
 
-.search-result-item,
-.favorite-item {
+.weather-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.search-result-item:not(:last-child),
-.favorite-item:not(:last-child) {
+.weather-card:not(:last-child) {
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   padding-bottom: 10px;
 }
 
-.search-result-text,
-.favorite-text {
+.weather-card-text {
   flex: 1;
   font-weight: bold;
 }
 
-.search-result-weather,
-.favorite-weather {
+.weather-card-weather {
   flex: 1;
   display: flex;
   justify-content: center;
   gap: 5px;
 }
 
-.search-result-action,
-.favorite-action {
+.weather-card-action {
   flex: 1;
   display: flex;
   justify-content: flex-end;
 }
 
-.search-result-temp,
-.favorite-temp {
+.weather-card-temp {
   font-weight: bold;
 }
 
-.search-result-description,
-.favorite-description {
+.weather-card-description {
   font-style: italic;
 }
 
-.search-result-add-favorite,
-.favorite-remove {
+.weather-card-button {
   display: flex;
   padding: 5px 10px;
   border: none;
@@ -170,8 +162,7 @@ h1 {
   transition: all 0.2s;
 }
 
-.search-result-add-favorite:hover > svg,
-.favorite-remove:hover > svg {
+.weather-card-button:hover > svg {
   transform: scale(1.3);
 }
 
