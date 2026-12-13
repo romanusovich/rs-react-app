@@ -21,7 +21,7 @@ export function App() {
       <h1>Weather Dashboard</h1>
       {/* RadioGroup C | F */}
       <RadioGroup unit={unit} onChange={setUnit} />
-      <SearchBar />
+      <SearchBar onSearch={(city) => console.log(city, unit)} />
 
       <div className="error-message" role="alert">
         City not found.
