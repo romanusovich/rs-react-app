@@ -1,11 +1,11 @@
 import { AddFavoriteIcon, RemoveFavoriteIcon } from './Icons';
-import type { TemperatureUnit } from '../types/unit';
+import type { Units } from '../types/unit';
 
 interface WeatherCardProps {
   city: string;
   country: string;
   temperature: number;
-  unit: TemperatureUnit;
+  unit: Units;
   description: string;
   isFavorite: boolean;
 }
@@ -18,8 +18,7 @@ export function WeatherCard({
   description,
   isFavorite,
 }: WeatherCardProps) {
-  const tempInSelectedUnit = unit === 'C' ? temperature : (temperature * 9) / 5 + 32;
-  const displayTemp = `${tempInSelectedUnit > 0 ? '+' : ''}${tempInSelectedUnit}°${unit}`;
+  const displayTemp = `${temperature > 0 ? '+' : ''} ${temperature}°${unit === 'metric' ? 'C' : 'F'}`;
   return (
     <div className="weather-card">
       <span className="weather-card-text">

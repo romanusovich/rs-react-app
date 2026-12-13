@@ -8,13 +8,13 @@
  */
 import './App.css';
 import { useState } from 'react';
-import type { TemperatureUnit } from './types/unit';
+import type { Units } from './types/unit';
 import { WeatherCard } from './components/WeatherCard';
 import { SearchBar } from './components/SearchBar';
 import { RadioGroup } from './components/RadioGroup';
 
 export function App() {
-  const [unit, setUnit] = useState<TemperatureUnit>('C');
+  const [unit, setUnit] = useState<Units>('metric');
 
   return (
     <main>
@@ -23,7 +23,6 @@ export function App() {
       <RadioGroup unit={unit} onChange={setUnit} />
       <SearchBar />
 
-      {/* Error */}
       <div className="error-message" role="alert">
         City not found.
       </div>
@@ -33,7 +32,7 @@ export function App() {
           city="Warszawa"
           country="Poland"
           temperature={1}
-          unit={unit}
+          unit="metric"
           description="Cloudy"
           isFavorite={false}
         />
@@ -45,7 +44,7 @@ export function App() {
           city="Warszawa"
           country="Poland"
           temperature={1}
-          unit={unit}
+          unit="metric"
           description="Cloudy"
           isFavorite={true}
         />

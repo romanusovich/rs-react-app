@@ -1,8 +1,8 @@
-import type { TemperatureUnit } from '../types/unit';
+import type { Units } from '../types/unit';
 
 interface RadioGroupProps {
-  unit: TemperatureUnit;
-  onChange: (unit: TemperatureUnit) => void;
+  unit: Units;
+  onChange: (unit: Units) => void;
 }
 
 export function RadioGroup({ unit, onChange }: RadioGroupProps) {
@@ -12,9 +12,9 @@ export function RadioGroup({ unit, onChange }: RadioGroupProps) {
         <input
           type="radio"
           name="temperature-unit"
-          value="C"
-          checked={unit === 'C'}
-          onChange={() => onChange('C')}
+          value="metric"
+          checked={unit === 'metric'}
+          onChange={() => onChange('metric')}
         />
         °C
       </label>
@@ -22,9 +22,9 @@ export function RadioGroup({ unit, onChange }: RadioGroupProps) {
         <input
           type="radio"
           name="temperature-unit"
-          value="F"
-          checked={unit === 'F'}
-          onChange={() => onChange('F')}
+          value="imperial"
+          checked={unit === 'imperial'}
+          onChange={() => onChange('imperial')}
         />
         °F
       </label>
