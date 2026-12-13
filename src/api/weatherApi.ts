@@ -59,7 +59,7 @@ async function fetchForecastForLocations(
   return mapForecastToLocations(locations, forecastData, unit);
 }
 
-function mapForecastToLocations(
+export function mapForecastToLocations(
   locations: GeocodingResultItem[],
   forecast: ForecastApiResponse,
   unit: Units,
