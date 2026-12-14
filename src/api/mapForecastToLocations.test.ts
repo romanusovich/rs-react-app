@@ -1,24 +1,24 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
-import { mapForecastToLocations } from '../api/weatherApi';
+import { mapForecastToLocations } from './weatherApi';
 import type { ForecastApiResponse, GeocodingResultItem, SearchResultLocation } from '../types/unit';
 import { useWeatherSearch } from '../hooks/useWeatherSearch';
-import * as weatherApi from '../api/weatherApi';
+import * as weatherApi from './weatherApi';
 
 const locations: GeocodingResultItem[] = [
   {
     id: 1,
     name: 'Warsaw',
     country: 'Poland',
-    latitude: 52.2298,
-    longitude: 21.0118,
+    latitude: 52.23,
+    longitude: 21.01,
   },
   {
     id: 2,
     name: 'Minsk',
     country: 'Belarus',
-    latitude: 53.9002,
-    longitude: 27.5665,
+    latitude: 53.9,
+    longitude: 27.57,
   },
 ];
 
@@ -32,8 +32,8 @@ const mappedForecast: SearchResultLocation[] = [
     id: '1',
     name: 'Warsaw',
     country: 'Poland',
-    latitude: 52.2298,
-    longitude: 21.0118,
+    latitude: 52.23,
+    longitude: 21.01,
     units: 'metric',
     temperature: 15,
     weatherCode: 3,
@@ -42,8 +42,8 @@ const mappedForecast: SearchResultLocation[] = [
     id: '2',
     name: 'Minsk',
     country: 'Belarus',
-    latitude: 53.9002,
-    longitude: 27.5665,
+    latitude: 53.9,
+    longitude: 27.57,
     units: 'metric',
     temperature: -5,
     weatherCode: 71,

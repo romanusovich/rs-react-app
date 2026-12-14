@@ -50,7 +50,13 @@ export function App() {
                 unit={result.units}
                 description={getWeatherDescription(result.weatherCode)}
                 isFavorite={isSaved}
-                onToggleFavorite={() => dispatch({ type: 'ADD_FAVORITE', payload: result })}
+                onToggleFavorite={() => {
+                  if (isSaved) {
+                    dispatch({ type: 'REMOVE_FAVORITE', payload: result.id });
+                  } else {
+                    dispatch({ type: 'ADD_FAVORITE', payload: result });
+                  }
+                }}
               />
             );
           })}
@@ -74,7 +80,7 @@ export function App() {
             unit={fav.units}
             description={fav.weather ? getWeatherDescription(fav.weather.code) : ''}
             isFavorite={true}
-            onToggleFavorite={() => {}}
+            onToggleFavorite={() => dispatch({ type: 'REMOVE_FAVORITE', payload: fav.id })}
           />
         ))}
       </div>

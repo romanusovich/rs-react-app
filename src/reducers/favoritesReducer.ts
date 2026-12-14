@@ -1,9 +1,14 @@
 import type { Units, SearchResultLocation, SavedLocation } from '../types/unit';
 
-export type FavoritesAction = {
-  type: 'ADD_FAVORITE';
-  payload: SearchResultLocation;
-};
+export type FavoritesAction =
+  | {
+      type: 'ADD_FAVORITE';
+      payload: SearchResultLocation;
+    }
+  | {
+      type: 'REMOVE_FAVORITE';
+      payload: string;
+    };
 
 function toCelsius(temperature: number, units: Units): number {
   if (units === 'imperial') {
@@ -39,6 +44,9 @@ export function favoritesReducer(state: SavedLocation[], action: FavoritesAction
 
       const newLocation = createSavedLocation(action.payload);
       return [...state, newLocation];
+    }
+    case 'REMOVE_FAVORITE': {
+      return state.filter((loc) => loc.id !== action.payload);
     }
 
     default:
