@@ -30,15 +30,18 @@ export function App() {
   );
   const [favorites, dispatch] = useReducer(favoritesReducer, storedFavorites);
   const initialFavoritesRef = useRef(storedFavorites);
+
   useEffect(() => {
     for (const loc of initialFavoritesRef.current) {
       dispatch({ type: 'FETCH_FAVORITE_START', payload: loc.id });
     }
   }, [dispatch]);
+
   useEffect(() => {
     if (favorites === storedFavorites) return;
     setStoredFavorites(favorites);
   }, [favorites, storedFavorites, setStoredFavorites]);
+
   const handleToggleFavorite = (result: SearchResultLocation, isSaved: boolean) => {
     if (isSaved) {
       dispatch({ type: 'REMOVE_FAVORITE', payload: result.id });
@@ -46,6 +49,10 @@ export function App() {
       dispatch({ type: 'ADD_FAVORITE', payload: result });
     }
   };
+
+  const [shouldThrow, setShouldThrow] = useState(false);
+  if (shouldThrow) throw new Error('Test ErrorBoundary error');
+
   return (
     <main>
       <h1>Weather Dashboard</h1>
@@ -74,7 +81,7 @@ export function App() {
           </div>
         </>
       )}
-      <button className="error-trigger" type="button">
+      <button className="error-trigger" type="button" onClick={() => setShouldThrow(true)}>
         Trigger Error
       </button>
     </main>
