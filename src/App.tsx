@@ -7,17 +7,19 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 import './App.css';
-import { useState } from 'react';
+import { useState, useReducer } from 'react';
 import type { Units } from './types/unit';
 import { WeatherCard } from './components/WeatherCard';
 import { SearchBar } from './components/SearchBar';
 import { RadioGroup } from './components/RadioGroup';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
 import { getWeatherDescription } from './utils/weatherCode';
+import { favoritesReducer } from './reducers/favoritesReducer';
 
 export function App() {
   const [unit, setUnit] = useState<Units>('metric');
   const { results, isLoading, error, search } = useWeatherSearch();
+  const [favorites, dispatch] = useReducer(favoritesReducer, []);
 
   return (
     <main>
@@ -36,22 +38,46 @@ export function App() {
 
       {!isLoading && results.length > 0 && (
         <div className="search-results">
-          {results.map((result) => (
-            <WeatherCard
-              key={result.id}
-              city={result.name}
-              country={result.country ?? ''}
-              temperature={result.temperature}
-              unit={result.units}
-              description={getWeatherDescription(result.weatherCode)}
-              isFavorite={false}
-            />
-          ))}
+          {results.map((result) => {
+            const isSaved = favorites.some((fav) => fav.id === result.id);
+
+            return (
+              <WeatherCard
+                key={result.id}
+                city={result.name}
+                country={result.country ?? ''}
+                temperature={result.temperature}
+                unit={result.units}
+                description={getWeatherDescription(result.weatherCode)}
+                isFavorite={isSaved}
+                onToggleFavorite={() => dispatch({ type: 'ADD_FAVORITE', payload: result })}
+              />
+            );
+          })}
         </div>
       )}
 
       <h2>Favorites</h2>
-      <div className="favorites"></div>
+      <div className="favorites">
+        {favorites.map((fav) => (
+          <WeatherCard
+            key={fav.id}
+            city={fav.name}
+            country=""
+            temperature={
+              fav.weather
+                ? fav.units === 'metric'
+                  ? fav.weather.tempC
+                  : Math.round((fav.weather.tempC * 9) / 5 + 32)
+                : 0
+            }
+            unit={fav.units}
+            description={fav.weather ? getWeatherDescription(fav.weather.code) : ''}
+            isFavorite={true}
+            onToggleFavorite={() => {}}
+          />
+        ))}
+      </div>
 
       <button className="error-trigger" type="button">
         Trigger Error

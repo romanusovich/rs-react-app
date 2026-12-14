@@ -8,6 +8,7 @@ interface WeatherCardProps {
   unit: Units;
   description: string;
   isFavorite: boolean;
+  onToggleFavorite: () => void;
 }
 
 export function WeatherCard({
@@ -17,6 +18,7 @@ export function WeatherCard({
   unit,
   description,
   isFavorite,
+  onToggleFavorite,
 }: WeatherCardProps) {
   const displayTemp = `${temperature > 0 ? '+' : ''} ${temperature}°${unit === 'metric' ? 'C' : 'F'}`;
   return (
@@ -34,6 +36,7 @@ export function WeatherCard({
           className="weather-card-button"
           type="button"
           aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+          onClick={onToggleFavorite}
         >
           {isFavorite ? <RemoveFavoriteIcon /> : <AddFavoriteIcon />}
         </button>
