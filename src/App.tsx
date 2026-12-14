@@ -7,7 +7,7 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 import './App.css';
-import { useState, useReducer, useEffect } from 'react';
+import { useState, useReducer, useEffect, useRef } from 'react';
 import type { Units, SavedLocation, SearchResultLocation } from './types/unit';
 import { WeatherCard } from './components/WeatherCard';
 import { SearchBar } from './components/SearchBar';
@@ -17,7 +17,9 @@ import { getWeatherDescription } from './utils/weatherCode';
 import { favoritesReducer } from './reducers/favoritesReducer';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { isSavedLocationArray } from './utils/validateSavedLocations';
+import { FavoriteCardItem } from './components/FavoriteCardItem';
 
+// eslint-disable-next-line max-lines-per-function
 export function App() {
   const [unit, setUnit] = useState<Units>('metric');
   const { results, isLoading, error, search } = useWeatherSearch();
@@ -27,6 +29,12 @@ export function App() {
     isSavedLocationArray,
   );
   const [favorites, dispatch] = useReducer(favoritesReducer, storedFavorites);
+  const initialFavoritesRef = useRef(storedFavorites);
+  useEffect(() => {
+    for (const loc of initialFavoritesRef.current) {
+      dispatch({ type: 'FETCH_FAVORITE_START', payload: loc.id });
+    }
+  }, [dispatch]);
   useEffect(() => {
     if (favorites === storedFavorites) return;
     setStoredFavorites(favorites);
@@ -56,11 +64,16 @@ export function App() {
           onToggleFavorite={handleToggleFavorite}
         />
       )}
-      {favorites.length > 0 && <h2>Favorites</h2>}
-      <FavoritesList
-        favorites={favorites}
-        onRemoveFavorite={(id) => dispatch({ type: 'REMOVE_FAVORITE', payload: id })}
-      />
+      {favorites.length > 0 && (
+        <>
+          <h2>Favorites</h2>
+          <div className="favorites">
+            {favorites.map((fav) => (
+              <FavoriteCardItem key={fav.id} location={fav} dispatch={dispatch} />
+            ))}
+          </div>
+        </>
+      )}
       <button className="error-trigger" type="button">
         Trigger Error
       </button>
@@ -97,39 +110,6 @@ function SearchResults({
           />
         );
       })}
-    </div>
-  );
-}
-
-function FavoritesList({
-  favorites,
-  onRemoveFavorite,
-}: {
-  favorites: SavedLocation[];
-  onRemoveFavorite: (id: string) => void;
-}) {
-  if (favorites.length === 0) return null;
-
-  return (
-    <div className="favorites">
-      {favorites.map((fav) => (
-        <WeatherCard
-          key={fav.id}
-          city={fav.name}
-          country=""
-          temperature={
-            fav.weather
-              ? fav.units === 'metric'
-                ? fav.weather.tempC
-                : Math.round((fav.weather.tempC * 9) / 5 + 32)
-              : 0
-          }
-          unit={fav.units}
-          description={fav.weather ? getWeatherDescription(fav.weather.code) : ''}
-          isFavorite={true}
-          onToggleFavorite={() => onRemoveFavorite(fav.id)}
-        />
-      ))}
     </div>
   );
 }

@@ -8,7 +8,13 @@ export type FavoritesAction =
   | {
       type: 'REMOVE_FAVORITE';
       payload: string;
-    };
+    }
+  | { type: 'FETCH_FAVORITE_START'; payload: string }
+  | {
+      type: 'FETCH_FAVORITE_SUCCESS';
+      payload: { id: string; tempC: number; code: number; fetchedAt: number };
+    }
+  | { type: 'FETCH_FAVORITE_ERROR'; payload: { id: string; error: string } };
 
 function toCelsius(temperature: number, units: Units): number {
   if (units === 'imperial') {
@@ -47,6 +53,31 @@ export function favoritesReducer(state: SavedLocation[], action: FavoritesAction
     }
     case 'REMOVE_FAVORITE': {
       return state.filter((loc) => loc.id !== action.payload);
+    }
+    case 'FETCH_FAVORITE_START': {
+      return state.map((loc) =>
+        loc.id === action.payload ? { ...loc, status: 'loading', error: undefined } : loc,
+      );
+    }
+    case 'FETCH_FAVORITE_SUCCESS': {
+      const { id, tempC, code, fetchedAt } = action.payload;
+      return state.map((loc) =>
+        loc.id === id
+          ? {
+              ...loc,
+              status: 'success',
+              error: undefined,
+              weather: { tempC, code, fetchedAt },
+            }
+          : loc,
+      );
+    }
+    case 'FETCH_FAVORITE_ERROR': {
+      return state.map((loc) =>
+        loc.id === action.payload.id
+          ? { ...loc, status: 'error', error: action.payload.error }
+          : loc,
+      );
     }
 
     default:

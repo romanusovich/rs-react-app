@@ -89,3 +89,28 @@ export function mapForecastToLocations(
     };
   });
 }
+
+export async function fetchLocationWeather(
+  latitude: number,
+  longitude: number,
+  signal: AbortSignal,
+): Promise<{ tempC: number; code: number }> {
+  const url = `${FORECAST_URL}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&forecast_days=1&temperature_unit=celsius`;
+  const response = await fetch(url, { signal });
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch weather data');
+  }
+
+  const data = (await response.json()) as ForecastApiResponse;
+  const item = Array.isArray(data) ? data[0] : data;
+
+  if (!item?.current) {
+    throw new Error('Weather data is missing');
+  }
+
+  return {
+    tempC: item.current.temperature_2m,
+    code: item.current.weather_code,
+  };
+}
