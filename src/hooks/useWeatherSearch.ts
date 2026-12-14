@@ -26,17 +26,17 @@ export function useWeatherSearch() {
 
   useEffect(() => {
     if (!request) return;
-
     const controller = new AbortController();
-
     const runSearch = async () => {
       setIsLoading(true);
       setError(null);
+      setResults([]);
       try {
         const data = await searchCityForecast(request.city, request.unit, controller.signal);
-
+        if (controller.signal.aborted) return;
         setResults(data);
       } catch (err) {
+        if (controller.signal.aborted) return;
         if (err instanceof DOMException && err.name === 'AbortError') return;
         setResults([]);
         setError(err instanceof Error ? err.message : 'Unknown error');
@@ -44,13 +44,10 @@ export function useWeatherSearch() {
         if (!controller.signal.aborted) setIsLoading(false);
       }
     };
-
     void runSearch();
-
     return () => {
       controller.abort();
     };
   }, [request]);
-
   return { results, isLoading, error, search };
 }

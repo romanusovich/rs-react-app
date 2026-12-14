@@ -12,43 +12,46 @@ import type { Units } from './types/unit';
 import { WeatherCard } from './components/WeatherCard';
 import { SearchBar } from './components/SearchBar';
 import { RadioGroup } from './components/RadioGroup';
+import { useWeatherSearch } from './hooks/useWeatherSearch';
+import { getWeatherDescription } from './utils/weatherCode';
 
 export function App() {
   const [unit, setUnit] = useState<Units>('metric');
+  const { results, isLoading, error, search } = useWeatherSearch();
 
   return (
     <main>
       <h1>Weather Dashboard</h1>
       {/* RadioGroup C | F */}
       <RadioGroup unit={unit} onChange={setUnit} />
-      <SearchBar onSearch={(city) => console.log(city, unit)} />
+      <SearchBar onSearch={(city) => search(city, unit)} />
 
-      <div className="error-message" role="alert">
-        City not found.
-      </div>
+      {error && (
+        <div className="error-message" role="alert">
+          {error}
+        </div>
+      )}
 
-      <div className="search-results">
-        <WeatherCard
-          city="Warszawa"
-          country="Poland"
-          temperature={1}
-          unit="metric"
-          description="Cloudy"
-          isFavorite={false}
-        />
-      </div>
+      {isLoading && <output className="loading">Loading...</output>}
+
+      {!isLoading && results.length > 0 && (
+        <div className="search-results">
+          {results.map((result) => (
+            <WeatherCard
+              key={result.id}
+              city={result.name}
+              country={result.country ?? ''}
+              temperature={result.temperature}
+              unit={result.units}
+              description={getWeatherDescription(result.weatherCode)}
+              isFavorite={false}
+            />
+          ))}
+        </div>
+      )}
 
       <h2>Favorites</h2>
-      <div className="favorites">
-        <WeatherCard
-          city="Warszawa"
-          country="Poland"
-          temperature={1}
-          unit="metric"
-          description="Cloudy"
-          isFavorite={true}
-        />
-      </div>
+      <div className="favorites"></div>
 
       <button className="error-trigger" type="button">
         Trigger Error

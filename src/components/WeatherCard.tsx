@@ -22,7 +22,8 @@ export function WeatherCard({
   return (
     <div className="weather-card">
       <span className="weather-card-text">
-        {city}, {country}
+        {city}
+        {country ? `, ${country}` : ''}
       </span>
       <div className="weather-card-weather">
         <span className="weather-card-temp">{displayTemp}</span>
