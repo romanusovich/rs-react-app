@@ -15,6 +15,9 @@ export async function fetchCharacters(
   if (response.status === 404) {
     return { info: { count: 0, pages: 0, next: null, prev: null }, results: [] };
   }
+  if (response.status === 429) {
+    throw new Error('Too many requests, please try again later');
+  }
   if (!response.ok) {
     throw new Error(`Failed to fetch characters: ${response.statusText}`);
   }
@@ -29,6 +32,9 @@ export async function fetchCharacterById(
   const response = await fetch(url.toString(), { signal });
   if (response.status === 404) {
     throw new Error('Character not found');
+  }
+  if (response.status === 429) {
+    throw new Error('Too many requests, please try again later');
   }
   if (!response.ok) {
     throw new Error(`Failed to fetch character: ${response.statusText}`);
