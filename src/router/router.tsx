@@ -1,5 +1,7 @@
 import { createBrowserRouter, Link, Navigate, Outlet } from 'react-router-dom';
 import { charactersLoader, characterByIdLoader } from './loader';
+import { CharactersCatalog } from '../components/CharactersCatalog';
+import { CharacterDetails } from '../components/CharacterDetails';
 
 export const router = createBrowserRouter([
   {
@@ -18,17 +20,12 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to="/characters?page=1" replace /> },
       {
         path: 'characters',
-        element: (
-          <div>
-            <h1>Character Catalog</h1>
-            <Outlet />
-          </div>
-        ),
+        element: <CharactersCatalog />,
         loader: charactersLoader,
         children: [
           {
             path: ':characterId',
-            element: <div>Character Details</div>,
+            element: <CharacterDetails />,
             loader: characterByIdLoader,
           },
         ],
