@@ -1,7 +1,8 @@
-import { createBrowserRouter, Link, Navigate, Outlet } from 'react-router-dom';
+import { createBrowserRouter, Navigate, NavLink, Outlet } from 'react-router-dom';
 import { charactersLoader, characterByIdLoader } from './loader';
 import { CharactersCatalog } from '../components/CharactersCatalog';
 import { CharacterDetails } from '../components/CharacterDetails';
+import { AboutPage } from '../components/AboutPage';
 
 export const router = createBrowserRouter([
   {
@@ -9,8 +10,18 @@ export const router = createBrowserRouter([
     element: (
       <div>
         <nav>
-          <Link to="/characters?page=1">Characters</Link>
-          <Link to="/about">About</Link>
+          <NavLink
+            to="/characters?page=1"
+            style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
+          >
+            Characters
+          </NavLink>
+          <NavLink
+            to="/about"
+            style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
+          >
+            About
+          </NavLink>
         </nav>
         <Outlet />
       </div>
@@ -30,7 +41,7 @@ export const router = createBrowserRouter([
           },
         ],
       },
-      { path: 'about', element: <h1>About Page</h1> },
+      { path: 'about', element: <AboutPage /> },
     ],
   },
   { path: '*', element: <h1>Page Not Found</h1> },
