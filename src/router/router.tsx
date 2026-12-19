@@ -3,6 +3,7 @@ import { charactersLoader, characterByIdLoader } from './loader';
 import { CharactersCatalog } from '../components/CharactersCatalog';
 import { CharacterDetails } from '../components/CharacterDetails';
 import { AboutPage } from '../components/AboutPage';
+import { NotFoundPage } from '../components/NotFoundPage';
 
 export const router = createBrowserRouter([
   {
@@ -44,5 +45,5 @@ export const router = createBrowserRouter([
       { path: 'about', element: <AboutPage /> },
     ],
   },
-  { path: '*', element: <h1>Page Not Found</h1> },
+  { path: '*', element: <NotFoundPage /> },
 ]);
