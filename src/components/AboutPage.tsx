@@ -1,6 +1,6 @@
 export function AboutPage() {
   return (
-    <div>
+    <div className="about-page">
       <h1>About Page</h1>
       <p>
         This Character Catalog SPA was built as part of the React course using React Router (Data

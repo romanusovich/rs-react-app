@@ -16,7 +16,7 @@ function SearchBar({ initialValue, onSearch }: SearchBarProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="search-bar" onSubmit={handleSubmit}>
       <input
         type="text"
         value={value}
@@ -40,7 +40,7 @@ function CharactersList({ characters, queryString }: CharactersListProps) {
   }
 
   return (
-    <div>
+    <div className="characters-list">
       {characters.map((character) => (
         <div key={character.id}>
           <Link to={`/characters/${character.id}?${queryString}`}>
@@ -66,7 +66,7 @@ function Pagination({ currentPage, totalPages, isLoading, onPageChange }: Pagina
   if (totalPages <= 0) return null;
 
   return (
-    <div>
+    <div className="pagination">
       <button
         type="button"
         disabled={currentPage <= 1 || isLoading}
@@ -108,20 +108,20 @@ export function CharactersCatalog() {
   };
 
   return (
-    <div>
+    <main>
       <h1>Characters Catalog</h1>
-      <div>
-        <SearchBar key={searchUrl} initialValue={searchUrl} onSearch={handleSearch} />
-        {isLoading && <p>Loading...</p>}
+      <SearchBar key={searchUrl} initialValue={searchUrl} onSearch={handleSearch} />
+      {isLoading && <p>Loading...</p>}
+      <div className="characters-catalog">
         <CharactersList characters={data.results} queryString={searchParams.toString()} />
-        <Pagination
-          currentPage={currentPage}
-          totalPages={data.info.pages}
-          isLoading={isLoading}
-          onPageChange={handlePageChange}
-        />
+        {isDetailsLoading ? <p>Loading...</p> : <Outlet />}
       </div>
-      {isDetailsLoading ? <p>Loading...</p> : <Outlet />}
-    </div>
+      <Pagination
+        currentPage={currentPage}
+        totalPages={data.info.pages}
+        isLoading={isLoading}
+        onPageChange={handlePageChange}
+      />
+    </main>
   );
 }

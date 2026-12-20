@@ -9,21 +9,23 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: (
-      <div>
-        <nav>
-          <NavLink
-            to="/characters?page=1"
-            style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
-          >
-            Characters
-          </NavLink>
-          <NavLink
-            to="/about"
-            style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
-          >
-            About
-          </NavLink>
-        </nav>
+      <div className="container">
+        <header>
+          <nav>
+            <NavLink
+              to="/characters?page=1"
+              style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
+            >
+              Characters
+            </NavLink>
+            <NavLink
+              to="/about"
+              style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
+            >
+              About
+            </NavLink>
+          </nav>
+        </header>
         <Outlet />
       </div>
     ),

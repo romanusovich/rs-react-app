@@ -13,15 +13,15 @@ export function CharacterDetails() {
   };
 
   return (
-    <aside>
-      <div>
+    <aside className="character-details">
+      <div className="character-details-header">
         <h2>Character Details</h2>
         <button type="button" onClick={handleClose} aria-label="Close details">
           Close
         </button>
       </div>
 
-      <div>
+      <div className="character-details-content">
         <img src={character.image} alt={character.name} />
         <h3>{character.name}</h3>
         <p>Status: {character.status}</p>
