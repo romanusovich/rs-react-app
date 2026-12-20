@@ -1,4 +1,4 @@
-import { useLoaderData, useNavigate, useNavigation, useSearchParams } from 'react-router-dom';
+import { useLoaderData, useNavigate, useSearchParams } from 'react-router-dom';
 import type { Character } from '../types/types';
 
 export function CharacterDetails() {
@@ -6,10 +6,6 @@ export function CharacterDetails() {
 
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-
-  const navigation = useNavigation();
-  const isDetailLoading =
-    navigation.state === 'loading' && navigation.location?.pathname.startsWith('/characters/');
 
   const handleClose = () => {
     const query = searchParams.toString();
@@ -25,19 +21,15 @@ export function CharacterDetails() {
         </button>
       </div>
 
-      {isDetailLoading ? (
-        <p>Loading details...</p>
-      ) : (
-        <div>
-          <img src={character.image} alt={character.name} />
-          <h3>{character.name}</h3>
-          <p>Status: {character.status}</p>
-          <p>Species: {character.species}</p>
-          <p>Gender: {character.gender}</p>
-          <p>Origin: {character.origin.name}</p>
-          <p>Location: {character.location.name}</p>
-        </div>
-      )}
+      <div>
+        <img src={character.image} alt={character.name} />
+        <h3>{character.name}</h3>
+        <p>Status: {character.status}</p>
+        <p>Species: {character.species}</p>
+        <p>Gender: {character.gender}</p>
+        <p>Origin: {character.origin.name}</p>
+        <p>Location: {character.location.name}</p>
+      </div>
     </aside>
   );
 }

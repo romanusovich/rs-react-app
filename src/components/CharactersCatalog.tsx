@@ -96,6 +96,8 @@ export function CharactersCatalog() {
   const searchUrl = searchParams.get('search') || '';
   const currentPage = Number(searchParams.get('page')) || 1;
   const isLoading = navigation.state === 'loading';
+  const isDetailsLoading =
+    navigation.state === 'loading' && navigation.location?.pathname.includes('/characters/');
 
   const handleSearch = (trimmedSearch: string) => {
     setSearchParams({ page: '1', ...(trimmedSearch ? { search: trimmedSearch } : {}) });
@@ -119,7 +121,7 @@ export function CharactersCatalog() {
           onPageChange={handlePageChange}
         />
       </div>
-      <Outlet />
+      {isDetailsLoading ? <p>Loading...</p> : <Outlet />}
     </div>
   );
 }

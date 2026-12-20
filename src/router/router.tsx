@@ -27,6 +27,7 @@ export const router = createBrowserRouter([
         <Outlet />
       </div>
     ),
+    HydrateFallback: () => <p>Loading...</p>,
     errorElement: <h1>Error occurred</h1>,
     children: [
       { index: true, element: <Navigate to="/characters?page=1" replace /> },
