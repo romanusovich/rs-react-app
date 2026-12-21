@@ -1,0 +1,35 @@
+import { useLoaderData, useNavigate, useSearchParams } from 'react-router-dom';
+import type { Character } from '../types/types';
+
+export function CharacterDetails() {
+  const character = useLoaderData() as Character;
+
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
+  const handleClose = () => {
+    const query = searchParams.toString();
+    navigate(query ? `/characters?${query}` : '/characters?page=1');
+  };
+
+  return (
+    <aside className="character-details">
+      <div className="character-details-header">
+        <h2>Character Details</h2>
+        <button type="button" onClick={handleClose} aria-label="Close details">
+          Close
+        </button>
+      </div>
+
+      <div className="character-details-content">
+        <img src={character.image} alt={character.name} />
+        <h3>{character.name}</h3>
+        <p>Status: {character.status}</p>
+        <p>Species: {character.species}</p>
+        <p>Gender: {character.gender}</p>
+        <p>Origin: {character.origin.name}</p>
+        <p>Location: {character.location.name}</p>
+      </div>
+    </aside>
+  );
+}
