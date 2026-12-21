@@ -5,7 +5,7 @@ import { CharacterDetails } from '../components/CharacterDetails';
 import { AboutPage } from '../components/AboutPage';
 import { NotFoundPage } from '../components/NotFoundPage';
 
-export const router = createBrowserRouter([
+export const routes = [
   {
     path: '/',
     element: (
@@ -49,4 +49,6 @@ export const router = createBrowserRouter([
     ],
   },
   { path: '*', element: <NotFoundPage /> },
-]);
+];
+
+export const router = createBrowserRouter(routes);
