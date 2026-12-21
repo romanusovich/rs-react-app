@@ -53,13 +53,13 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Characters catalog renders and redirects to /characters?page=1', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page).toHaveURL(/\/characters\?page=1$/iu);
   await expect(page.getByRole('heading', { name: /characters catalog/iu })).toBeVisible();
 });
 
 test('Characters catalog opens and closes detail view', async ({ page }) => {
-  await page.goto('/characters?page=1');
+  await page.goto('./characters?page=1');
   const linkRick = page.getByRole('link', { name: /rick sanchez/iu });
   await expect(linkRick).toBeVisible();
 
@@ -73,7 +73,7 @@ test('Characters catalog opens and closes detail view', async ({ page }) => {
 });
 
 test('Characters catalog pagination', async ({ page }) => {
-  await page.goto('/characters?page=1');
+  await page.goto('./characters?page=1');
 
   const nextButton = page.getByRole('button', { name: /next/iu });
   const prevButton = page.getByRole('button', { name: /prev/iu });
@@ -90,7 +90,7 @@ test('Characters catalog pagination', async ({ page }) => {
 });
 
 test('Characters catalog search updates URL', async ({ page }) => {
-  await page.goto('/characters?page=2');
+  await page.goto('./characters?page=2');
 
   await page.getByPlaceholder(/search characters/iu).fill('rick');
   await page.getByRole('button', { name: /search/iu }).click();
@@ -100,7 +100,7 @@ test('Characters catalog search updates URL', async ({ page }) => {
 });
 
 test('Unknown route renders 404 page', async ({ page }) => {
-  await page.goto('/unknown-route');
+  await page.goto('./unknown-route');
 
   await expect(page.getByText(/page not found/iu)).toBeVisible();
   await page.getByRole('link', { name: /go home/iu }).click();
