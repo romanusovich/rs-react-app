@@ -11,6 +11,7 @@ import { RouterProvider } from 'react-router';
 import { ThemeProvider } from './context/ThemeContext';
 import { router } from './router';
 import { store } from './store/store';
+import './App.css';
 
 export function App() {
   return (
